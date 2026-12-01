@@ -21,7 +21,9 @@ This project measures the CPU transcription performance of OpenAI Whisper for a 
 
 ## Whisper and Faster-Whisper
 
-This repository currently implements benchmarking with OpenAI Whisper and does not contain a Faster-Whisper implementation. Whisper is the original reference implementation using PyTorch. Faster-Whisper is a separate implementation based on CTranslate2 that can reduce memory use and improve inference speed in many environments. A fair Faster-Whisper comparison would require a separate benchmark script with matched audio, model size, device, and measurement rules.
+This repository implements both OpenAI Whisper (`benchmark.py`) and Faster-Whisper (`benchmark_faster.py`). Whisper is the original reference implementation using PyTorch. Faster-Whisper is a separate CTranslate2-based implementation that can reduce memory use and improve inference speed in many environments.
+
+Both scripts use the `medium` model on CPU and the same 10-second WAV input. OpenAI Whisper runs with `fp16=False`; Faster-Whisper runs with `compute_type="int8"`. The configurations are therefore comparable for practical CPU benchmarking but are not identical precision settings.
 
 ## Benchmarking methodology
 
@@ -62,12 +64,21 @@ The current scripts expect the commands to be run from the repository root. They
 
 ## Results
 
-No benchmark results are included in this repository because the source project did not contain a saved result file. The `results/` directory is retained only as an empty placeholder for local, generated output.
+A fresh verification run was completed for both engines on the same 10-second clip:
+
+| Engine | Transcription time | RTF |
+|---|---:|---:|
+| OpenAI Whisper medium / CPU | 67.84 seconds | 6.784 |
+| Faster-Whisper medium / CPU INT8 | 16.09 seconds | 1.609 |
+
+Faster-Whisper was approximately 4.2× faster for this run. Both runs produced the same transcript. See [benchmark_comparison.md](benchmark_comparison.md) for methodology and limitations. Results are environment-specific and do not establish production performance.
 
 ## Repository contents
 
 ```text
-benchmark.py       Whisper CPU timing and RTF measurement
+benchmark.py       OpenAI Whisper CPU timing and RTF measurement
+benchmark_faster.py Faster-Whisper CPU timing and RTF measurement
+benchmark_comparison.md Verified comparison results
 prepare_audio.py   MP3 validation and WAV clip preparation
 requirements.txt   Direct runtime dependencies
 audio/             Local input audio; ignored by Git
