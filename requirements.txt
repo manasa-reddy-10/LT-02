@@ -2,4 +2,4 @@ imageio-ffmpeg
 numpy
 openai-whisper
 soundfile
-
+faster-whisper
