@@ -33,3 +33,13 @@ The source Faster-Whisper project also contained a historical `benchmark_report.
 - Only a 10-second prerecorded clip was compared.
 - No Word Error Rate or manually scored accuracy evaluation was performed.
 - The benchmark measures offline transcription, not live microphone streaming.
+
+
+## Additional 3-second run (current Windows CPU environment)
+
+| Implementation | Model | Load time | Transcription time | Audio duration | RTF |
+|---|---|---:|---:|---:|---:|
+| OpenAI Whisper | medium, CPU, fp16=False | 70.98 s | 74.19 s | 3.00 s | 24.729 |
+| Faster-Whisper | medium, CPU, int8 | 21.92 s | 102.51 s | 3.00 s | 34.170 |
+
+Both measurements were executed once on the current Windows environment. They are not a repeated-run average and do not represent the separate Mac and Dell Latitude 7440 acceptance environments. No unexecuted measurements are inferred.
